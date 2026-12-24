@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Character Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background-color: white;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        p {
+            color: #555;
+        }
+
+        textarea {
+            width: 100%;
+            height: 180px;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 2px solid #90caf9;
+            border-radius: 8px;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #1976d2;
+        }
+
+        .count-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        #charCount {
+            color: #1976d2;
+        }
+
+        #remaining {
+            color: green;
+        }
+
+        #wordCount {
+            color: #555;
+            margin-top: 12px;
+        }
+
+        #warning {
+            color: red;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto 0;
+            padding: 10px 30px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Live Character Counter</h2>
+
+        <p>Enter your text below (Maximum 100 characters):</p>
+
+        <textarea id="myText" maxlength="100"
+        placeholder="Start typing here..."></textarea>
+
+        <div class="count-box">
+            <span id="charCount">Characters: 0/100</span>
+            <span id="remaining">Remaining: 100</span>
+        </div>
+
+        <p id="wordCount">Words: 0</p>
+
+        <p id="warning"></p>
+
+        <button onclick="clearText()">Clear</button>
+
+    </div>
+
+    <script>
+
+        var textArea = document.getElementById("myText");
+
+        textArea.addEventListener("input", function() {
+
+            var text = textArea.value;
+
+            // Count characters
+            var characters = text.length;
+
+            // Count words
+            var words = text.trim().length === 0
+                ? 0
+                : text.trim().split(/\s+/).length;
+
+            // Calculate remaining characters
+            var left = 100 - characters;
+
+            document.getElementById("charCount").innerText =
+                "Characters: " + characters + "/100";
+
+            document.getElementById("remaining").innerText =
+                "Remaining: " + left;
+
+            document.getElementById("wordCount").innerText =
+                "Words: " + words;
+
+            // Change counter color near the limit
+            var counter = document.getElementById("charCount");
+
+            if (characters >= 80) {
+                counter.style.color = "red";
+            } else {
+                counter.style.color = "#1976d2";
+            }
+
+            // Show warning message
+            if (characters === 100) {
+                document.getElementById("warning").innerText =
+                    "Maximum character limit reached!";
+            } else if (characters >= 80) {
+                document.getElementById("warning").innerText =
+                    "You are reaching the character limit!";
+            } else {
+                document.getElementById("warning").innerText = "";
+            }
+
+        });
+
+        // Clear all text and reset the counter
+        function clearText() {
+
+            textArea.value = "";
+
+            document.getElementById("charCount").innerText =
+                "Characters: 0/100";
+
+            document.getElementById("remaining").innerText =
+                "Remaining: 100";
+
+            document.getElementById("wordCount").innerText =
+                "Words: 0";
+
+            document.getElementById("warning").innerText = "";
+
+            document.getElementById("charCount").style.color =
+                "#1976d2";
+        }
+
+    </script>
+
+</body>
+</html>
